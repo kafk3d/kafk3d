@@ -1,1 +1,1 @@
-<img src="./assets/floorcery-cat-physics.svg" width="360" height="230" alt="The Floorcery cat thinks about eating, sleeping, and pooping while apparently calculating the physics of a rolling ball of yarn.">
+<img src="./assets/floorcery-cat-formulas.svg" width="360" height="230" alt="The Floorcery cat thinks about eating, sleeping, and pooping while apparently calculating the physics of a rolling ball of yarn.">
