@@ -1,0 +1,628 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="230" viewBox="0 0 360 230"
+  fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+  <style>
+    @property --extension {
+      syntax: "&lt;number&gt;";
+      inherits: true;
+      initial-value: 0;
+    }
+
+    svg {
+      --extension: 0;
+      --paper: #fff;
+      --ink: #18181b;
+      --graphite: #3f3f46;
+      --rule: #d4d1c9;
+      --faint: #706e67;
+      --mute: #55544e;
+      --accent: #e8492b;
+      --accent-wash: #fdf1ec;
+      stroke: var(--graphite);
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --paper: #161b22;
+        --ink: #f0f3f6;
+        --graphite: #c9d1d9;
+        --rule: #484f58;
+        --faint: #9da7b3;
+        --mute: #aab4bf;
+        --accent: #ff755a;
+        --accent-wash: #3c251f;
+      }
+    }
+    .paper { fill: var(--paper); }
+    .ink { fill: var(--ink); stroke: none; }
+    .rule { stroke: var(--rule); }
+    .faint { stroke: var(--faint); }
+    .accent { stroke: var(--accent); }
+    .nose { fill: var(--accent); }
+    .yarn-paper { fill: var(--accent-wash); }
+
+    .tail, .eyes, .head, .thread, .yarn { transform-box: view-box; }
+    .tail { transform-origin: 78px 178px; }
+    .eyes { transform-origin: 132px 70px; }
+    .head {
+      transform-origin: 132px 94px;
+      transform: rotate(calc(-2deg + 6deg * var(--extension)));
+    }
+    .thread {
+      transform-origin: 140px 186px;
+      transform: scaleX(calc(.07 + .93 * var(--extension)));
+    }
+    .yarn-carriage { transform: translateX(calc(186px * var(--extension))); }
+    .yarn {
+      transform-origin: 154px 173px;
+      transform: rotate(calc(720deg * var(--extension)));
+    }
+    .readout { stroke: none; }
+    .equations {
+      fill: var(--ink);
+      font: 12px "STIX Two Math", "Cambria Math", "DejaVu Serif", serif;
+      text-anchor: middle;
+    }
+    .slots { transform-box: view-box; transform-origin: 245px 202px; }
+    .verdict {
+      fill: var(--accent);
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .fragments {
+      fill: var(--faint);
+      stroke: none;
+      font-family: "STIX Two Math", "Cambria Math", "DejaVu Serif", serif;
+      font-style: italic;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+    .fragment {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .hot { fill: var(--accent); }
+    .variables {
+      fill: var(--mute);
+      font: 10px "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    }
+    .digit { fill: var(--accent); }
+    .d-a { transform: translateY(calc(-12px * mod(round(down, var(--extension) * 1, 1), 10))); }
+    .d-b { transform: translateY(calc(-12px * mod(round(down, var(--extension) * 10, 1), 10))); }
+    .d-c { transform: translateY(calc(-12px * mod(round(down, var(--extension) * 100, 1), 10))); }
+    .d-d { transform: translateY(calc(-12px * mod(round(down, var(--extension) * 1000, 1), 10))); }
+    .d-e { transform: translateY(calc(-12px * mod(round(down, var(--extension) * 1.25664, 1), 10))); }
+    .d-f { transform: translateY(calc(-12px * mod(round(down, var(--extension) * 12.5664, 1), 10))); }
+    .d-g { transform: translateY(calc(-12px * mod(round(down, var(--extension) * 125.664, 1), 10))); }
+    .d-h { transform: translateY(calc(-12px * mod(round(down, var(--extension) * 1256.64, 1), 10))); }
+    .d-i { transform: translateY(calc(-12px * mod(round(down, sin(var(--extension) * 180deg) * 8.88, 1), 10))); }
+    .d-j { transform: translateY(calc(-12px * mod(round(down, sin(var(--extension) * 180deg) * 88.8, 1), 10))); }
+    .d-k { transform: translateY(calc(-12px * mod(round(down, sin(var(--extension) * 180deg) * 888, 1), 10))); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg { animation: extend-yarn 7s ease-in-out infinite; }
+      .tail { animation: swish 3.2s ease-in-out infinite; }
+      .eyes { animation: blink 5s infinite; }
+      .thought-track { animation: swipe 9s ease-in-out infinite; }
+      .s0 { animation: s0 7s cubic-bezier(.34, 1.5, .64, 1) infinite; }
+      .s2 { animation: s2 7s cubic-bezier(.34, 1.5, .64, 1) infinite; }
+      .s3 { animation: s3 7s step-end infinite; }
+      .s4 { animation: s4 7s cubic-bezier(.34, 1.5, .64, 1) infinite; }
+      .s5 { animation: s5 7s cubic-bezier(.34, 1.5, .64, 1) infinite; }
+      .f0 { animation: f0 7s ease-in-out infinite; }
+      .f1 { animation: f1 7s ease-in-out infinite; }
+      .f2 { animation: f2 7s ease-in-out infinite; }
+      .f3 { animation: f3 7s ease-in-out infinite; }
+      .f4 { animation: f4 7s ease-in-out infinite; }
+      .f5 { animation: f5 7s ease-in-out infinite; }
+      .f6 { animation: f6 7s ease-in-out infinite; }
+      .f7 { animation: f7 7s ease-in-out infinite; }
+      .f8 { animation: f8 7s ease-in-out infinite; }
+      .f9 { animation: f9 7s ease-in-out infinite; }
+      .f10 { animation: f10 7s ease-in-out infinite; }
+      .f11 { animation: f11 7s ease-in-out infinite; }
+      .f12 { animation: f12 7s ease-in-out infinite; }
+      .f13 { animation: f13 7s ease-in-out infinite; }
+      .f14 { animation: f14 7s ease-in-out infinite; }
+      .f15 { animation: f15 7s ease-in-out infinite; }
+      .f16 { animation: f16 7s ease-in-out infinite; }
+      .f17 { animation: f17 7s ease-in-out infinite; }
+      .slots { animation: hush 7s ease-in-out infinite; }
+      .verdict { animation: verdict 7s ease-in-out infinite; }
+    }
+    @keyframes swish {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes blink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(.1); }
+    }
+    @keyframes extend-yarn {
+      0%, 12%, 88%, 100% { --extension: 0; }
+      46%, 54% { --extension: 1; }
+    }
+    @keyframes s0 {
+      0% { transform: translateY(0px); }
+      13.41% { transform: translateY(0px); }
+      14.31% { transform: translateY(-108px); }
+      17.18% { transform: translateY(-108px); }
+      18.08% { transform: translateY(-36px); }
+      21.23% { transform: translateY(-36px); }
+      22.13% { transform: translateY(-18px); }
+      27.68% { transform: translateY(-18px); }
+      28.58% { transform: translateY(-72px); }
+      33.28% { transform: translateY(-72px); }
+      34.18% { transform: translateY(-90px); }
+      35.94% { transform: translateY(-90px); }
+      36.84% { transform: translateY(-72px); }
+      38.85% { transform: translateY(-72px); }
+      39.75% { transform: translateY(0px); }
+      40.72% { transform: translateY(0px); }
+      41.62% { transform: translateY(-90px); }
+      43.22% { transform: translateY(-90px); }
+      44.12% { transform: translateY(0px); }
+      57.88% { transform: translateY(0px); }
+      58.78% { transform: translateY(-36px); }
+      62.94% { transform: translateY(-36px); }
+      63.84% { transform: translateY(-72px); }
+      69.43% { transform: translateY(-72px); }
+      70.33% { transform: translateY(-108px); }
+      74.85% { transform: translateY(-108px); }
+      75.75% { transform: translateY(-54px); }
+      79.55% { transform: translateY(-54px); }
+      80.45% { transform: translateY(0px); }
+      85.84% { transform: translateY(0px); }
+      86.74% { transform: translateY(-90px); }
+      86.17% { transform: translateY(-90px); }
+      87.07% { transform: translateY(0px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes s2 {
+      0% { transform: translateY(0px); }
+      15.38% { transform: translateY(0px); }
+      16.28% { transform: translateY(-54px); }
+      17.29% { transform: translateY(-54px); }
+      18.19% { transform: translateY(-108px); }
+      22.93% { transform: translateY(-108px); }
+      23.83% { transform: translateY(0px); }
+      28.53% { transform: translateY(0px); }
+      29.43% { transform: translateY(-18px); }
+      32.46% { transform: translateY(-18px); }
+      33.36% { transform: translateY(-90px); }
+      37.69% { transform: translateY(-90px); }
+      38.59% { transform: translateY(-54px); }
+      41.76% { transform: translateY(-54px); }
+      42.66% { transform: translateY(-18px); }
+      43.7% { transform: translateY(-18px); }
+      44.6% { transform: translateY(0px); }
+      58.05% { transform: translateY(0px); }
+      58.95% { transform: translateY(-18px); }
+      63.52% { transform: translateY(-18px); }
+      64.42% { transform: translateY(-36px); }
+      68.48% { transform: translateY(-36px); }
+      69.38% { transform: translateY(-108px); }
+      73.83% { transform: translateY(-108px); }
+      74.73% { transform: translateY(-72px); }
+      80.28% { transform: translateY(-72px); }
+      81.18% { transform: translateY(0px); }
+      82.66% { transform: translateY(0px); }
+      83.56% { transform: translateY(-72px); }
+      86.58% { transform: translateY(-72px); }
+      87.48% { transform: translateY(0px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes s3 {
+      0% { transform: translateY(0px); }
+      13.85% { transform: translateY(-36px); }
+      19.82% { transform: translateY(-72px); }
+      23.0% { transform: translateY(-54px); }
+      27.15% { transform: translateY(-36px); }
+      33.63% { transform: translateY(-72px); }
+      36.68% { transform: translateY(0px); }
+      39.23% { transform: translateY(-108px); }
+      43.74% { transform: translateY(0px); }
+      57.23% { transform: translateY(-90px); }
+      61.85% { transform: translateY(-72px); }
+      64.69% { transform: translateY(-90px); }
+      67.99% { transform: translateY(-72px); }
+      70.32% { transform: translateY(-108px); }
+      72.92% { transform: translateY(-36px); }
+      78.63% { transform: translateY(-54px); }
+      82.06% { transform: translateY(-90px); }
+      86.37% { transform: translateY(0px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes s4 {
+      0% { transform: translateY(0px); }
+      13.42% { transform: translateY(0px); }
+      14.32% { transform: translateY(-36px); }
+      18.87% { transform: translateY(-36px); }
+      19.77% { transform: translateY(-54px); }
+      21.43% { transform: translateY(-54px); }
+      22.33% { transform: translateY(0px); }
+      26.4% { transform: translateY(0px); }
+      27.3% { transform: translateY(-108px); }
+      32.71% { transform: translateY(-108px); }
+      33.61% { transform: translateY(-54px); }
+      38.82% { transform: translateY(-54px); }
+      39.72% { transform: translateY(-18px); }
+      43.89% { transform: translateY(-18px); }
+      44.79% { transform: translateY(0px); }
+      58.21% { transform: translateY(0px); }
+      59.11% { transform: translateY(-72px); }
+      62.39% { transform: translateY(-72px); }
+      63.29% { transform: translateY(-108px); }
+      65.35% { transform: translateY(-108px); }
+      66.25% { transform: translateY(-18px); }
+      67.91% { transform: translateY(-18px); }
+      68.81% { transform: translateY(0px); }
+      71.78% { transform: translateY(0px); }
+      72.68% { transform: translateY(-72px); }
+      77.21% { transform: translateY(-72px); }
+      78.11% { transform: translateY(-54px); }
+      79.28% { transform: translateY(-54px); }
+      80.18% { transform: translateY(-36px); }
+      81.33% { transform: translateY(-36px); }
+      82.23% { transform: translateY(-54px); }
+      86.05% { transform: translateY(-54px); }
+      86.95% { transform: translateY(0px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes s5 {
+      0% { transform: translateY(0px); }
+      13.62% { transform: translateY(0px); }
+      14.52% { transform: translateY(72px); }
+      15.75% { transform: translateY(72px); }
+      16.65% { transform: translateY(36px); }
+      20.58% { transform: translateY(36px); }
+      21.48% { transform: translateY(18px); }
+      27.0% { transform: translateY(18px); }
+      27.9% { transform: translateY(108px); }
+      32.23% { transform: translateY(108px); }
+      33.13% { transform: translateY(0px); }
+      35.21% { transform: translateY(0px); }
+      36.11% { transform: translateY(108px); }
+      39.48% { transform: translateY(108px); }
+      40.38% { transform: translateY(90px); }
+      44.43% { transform: translateY(90px); }
+      45.33% { transform: translateY(0px); }
+      58.25% { transform: translateY(0px); }
+      59.15% { transform: translateY(54px); }
+      63.79% { transform: translateY(54px); }
+      64.69% { transform: translateY(36px); }
+      68.41% { transform: translateY(36px); }
+      69.31% { transform: translateY(72px); }
+      72.49% { transform: translateY(72px); }
+      73.39% { transform: translateY(54px); }
+      75.74% { transform: translateY(54px); }
+      76.64% { transform: translateY(90px); }
+      80.3% { transform: translateY(90px); }
+      81.2% { transform: translateY(18px); }
+      85.71% { transform: translateY(18px); }
+      86.61% { transform: translateY(0px); }
+      86.19% { transform: translateY(0px); }
+      87.09% { transform: translateY(0px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes f0 {
+      0% { opacity: 0; }
+      16.50% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      18.50% { opacity: 0.70; }
+      25.10% { opacity: 0.70; }
+      27.10% { opacity: 0; transform: translate(8.5px, -2.8px) scale(1.12); }
+      71.25% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      73.25% { opacity: 0.70; }
+      80.62% { opacity: 0.70; }
+      82.62% { opacity: 0; transform: translate(8.5px, -2.8px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f1 {
+      0% { opacity: 0; }
+      14.41% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      16.41% { opacity: 0.65; }
+      23.59% { opacity: 0.65; }
+      25.59% { opacity: 0; transform: translate(-9.2px, -3.4px) scale(1.12); }
+      65.91% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      67.91% { opacity: 0.65; }
+      78.20% { opacity: 0.65; }
+      80.20% { opacity: 0; transform: translate(-9.2px, -3.4px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f2 {
+      0% { opacity: 0; }
+      21.16% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      23.16% { opacity: 0.70; }
+      29.75% { opacity: 0.70; }
+      31.75% { opacity: 0; transform: translate(-9.1px, -5.2px) scale(1.12); }
+      58.73% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      60.73% { opacity: 0.70; }
+      66.06% { opacity: 0.70; }
+      68.06% { opacity: 0; transform: translate(-9.1px, -5.2px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f3 {
+      0% { opacity: 0; }
+      24.87% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      26.87% { opacity: 0.60; }
+      35.70% { opacity: 0.60; }
+      37.70% { opacity: 0; transform: translate(-6.3px, -2.5px) scale(1.12); }
+      67.67% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      69.67% { opacity: 0.60; }
+      74.13% { opacity: 0.60; }
+      76.13% { opacity: 0; transform: translate(-6.3px, -2.5px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f4 {
+      0% { opacity: 0; }
+      21.64% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      23.64% { opacity: 0.75; }
+      34.47% { opacity: 0.75; }
+      36.47% { opacity: 0; transform: translate(-5.5px, -5.4px) scale(1.12); }
+      71.39% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      73.39% { opacity: 0.75; }
+      82.23% { opacity: 0.75; }
+      84.23% { opacity: 0; transform: translate(-5.5px, -5.4px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f5 {
+      0% { opacity: 0; }
+      28.84% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      30.84% { opacity: 0.60; }
+      41.38% { opacity: 0.60; }
+      43.38% { opacity: 0; transform: translate(-7.0px, -3.1px) scale(1.12); }
+      63.33% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      65.33% { opacity: 0.60; }
+      73.91% { opacity: 0.60; }
+      75.91% { opacity: 0; transform: translate(-7.0px, -3.1px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f6 {
+      0% { opacity: 0; }
+      66.89% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      68.89% { opacity: 0.65; }
+      77.10% { opacity: 0.65; }
+      79.10% { opacity: 0; transform: translate(-4.4px, -2.7px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f7 {
+      0% { opacity: 0; }
+      60.41% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      62.41% { opacity: 0.60; }
+      74.35% { opacity: 0.60; }
+      76.35% { opacity: 0; transform: translate(-9.2px, -3.4px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f8 {
+      0% { opacity: 0; }
+      25.73% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      27.73% { opacity: 0.60; }
+      39.55% { opacity: 0.60; }
+      41.55% { opacity: 0; transform: translate(6.8px, -3.9px) scale(1.12); }
+      71.10% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      73.10% { opacity: 0.60; }
+      82.54% { opacity: 0.60; }
+      84.54% { opacity: 0; transform: translate(6.8px, -3.9px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f9 {
+      0% { opacity: 0; }
+      55.42% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      57.42% { opacity: 0.60; }
+      66.72% { opacity: 0.60; }
+      68.72% { opacity: 0; transform: translate(-5.5px, -3.2px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f10 {
+      0% { opacity: 0; }
+      24.30% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      26.30% { opacity: 0.55; }
+      33.95% { opacity: 0.55; }
+      35.95% { opacity: 0; transform: translate(-4.2px, -5.3px) scale(1.12); }
+      61.55% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      63.55% { opacity: 0.55; }
+      71.45% { opacity: 0.55; }
+      73.45% { opacity: 0; transform: translate(-4.2px, -5.3px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f11 {
+      0% { opacity: 0; }
+      22.28% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      24.28% { opacity: 0.55; }
+      30.01% { opacity: 0.55; }
+      32.01% { opacity: 0; transform: translate(5.5px, -2.3px) scale(1.12); }
+      65.75% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      67.75% { opacity: 0.55; }
+      76.71% { opacity: 0.55; }
+      78.71% { opacity: 0; transform: translate(5.5px, -2.3px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f12 {
+      0% { opacity: 0; }
+      22.45% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      24.45% { opacity: 0.55; }
+      35.05% { opacity: 0.55; }
+      37.05% { opacity: 0; transform: translate(-5.0px, -5.2px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f13 {
+      0% { opacity: 0; }
+      56.54% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      58.54% { opacity: 0.60; }
+      63.94% { opacity: 0.60; }
+      65.94% { opacity: 0; transform: translate(7.7px, -4.5px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f14 {
+      0% { opacity: 0; }
+      28.71% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      30.71% { opacity: 0.50; }
+      42.64% { opacity: 0.50; }
+      44.64% { opacity: 0; transform: translate(7.8px, -3.3px) scale(1.12); }
+      62.37% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      64.37% { opacity: 0.50; }
+      73.80% { opacity: 0.50; }
+      75.80% { opacity: 0; transform: translate(7.8px, -3.3px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f15 {
+      0% { opacity: 0; }
+      28.17% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      30.17% { opacity: 0.60; }
+      36.75% { opacity: 0.60; }
+      38.75% { opacity: 0; transform: translate(-5.4px, -3.2px) scale(1.12); }
+      69.37% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      71.37% { opacity: 0.60; }
+      76.60% { opacity: 0.60; }
+      78.60% { opacity: 0; transform: translate(-5.4px, -3.2px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f16 {
+      0% { opacity: 0; }
+      14.67% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      16.67% { opacity: 0.50; }
+      23.81% { opacity: 0.50; }
+      25.81% { opacity: 0; transform: translate(-8.0px, -3.5px) scale(1.12); }
+      62.83% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      64.83% { opacity: 0.50; }
+      74.16% { opacity: 0.50; }
+      76.16% { opacity: 0; transform: translate(-8.0px, -3.5px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes f17 {
+      0% { opacity: 0; }
+      28.58% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      30.58% { opacity: 0.55; }
+      36.30% { opacity: 0.55; }
+      38.30% { opacity: 0; transform: translate(4.1px, -4.0px) scale(1.12); }
+      65.70% { opacity: 0; transform: translate(0px, 0px) scale(.85); }
+      67.70% { opacity: 0.55; }
+      78.68% { opacity: 0.55; }
+      80.68% { opacity: 0; transform: translate(4.1px, -4.0px) scale(1.12); }
+      100% { opacity: 0; }
+    }
+    @keyframes hush {
+      0%, 43.5%, 56.5%, 100% { opacity: 1; transform: scaleY(1); }
+      45.5%, 54.5% { opacity: 0; transform: scaleY(.2); }
+    }
+    @keyframes verdict {
+      0%, 44.5%, 55.5%, 100% { opacity: 0; transform: scale(.6); }
+      46.5% { opacity: 1; transform: scale(1.18); }
+      48%, 53.5% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes swipe {
+      0%, 29% { transform: translateX(0); }
+      33.333%, 62% { transform: translateX(-120px); }
+      66.667%, 95% { transform: translateX(-240px); }
+      100% { transform: translateX(-360px); }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="thought-window">
+      <rect x="192" y="4" width="120" height="24" rx="12"/>
+    </clipPath>
+    <clipPath id="equation-window">
+      <rect x="126" y="193" width="234" height="17"/>
+    </clipPath>
+    <clipPath id="variable-window">
+      <rect x="128" y="212" width="224" height="12"/>
+    </clipPath>
+  </defs>
+
+  <path class="rule" d="M10 186h340"/>
+  <g class="tail">
+    <path d="M78 178c-34 6-52-16-40-38 7-13 22-12 22 0"/>
+  </g>
+  <path class="paper" d="M114 98c-24 10-40 36-42 64-1 12 6 20 20 20h44c5 0 7-4 3-8-5-6-7-24-4-48 2-12-2-22-9-28"/>
+  <path d="M118 182c2-20 2-40 6-56M100 182c-6-4-9-10-8-18"/>
+  <g class="head">
+    <path class="paper" d="M106 70c0-14 12-24 26-24s26 10 26 24-12 24-26 24-26-10-26-24Z"/>
+    <path class="paper" d="M110 60l-4-22 16 12M142 50l16-12-4 22"/>
+    <g class="eyes ink">
+      <ellipse cx="123" cy="70" rx="2.6" ry="3.2"/>
+      <ellipse cx="141" cy="70" rx="2.6" ry="3.2"/>
+    </g>
+    <path class="nose accent" stroke-width="1" d="M130 78h4l-2 3Z"/>
+    <path d="M132 81c-1 3-4 4-6 3M132 81c1 3 4 4 6 3"/>
+    <path class="faint" stroke-width="1" d="M120 80l-20-3M120 84l-19 3M144 80l20-3M144 84l19 3"/>
+  </g>
+  <g>
+    <circle cx="176" cy="40" r="2"/>
+    <circle cx="186" cy="30" r="3.5"/>
+    <rect class="paper" x="192" y="4" width="120" height="24" rx="12"/>
+    <g clip-path="url(#thought-window)">
+      <g class="thought-track ink" text-anchor="middle" font-family="monospace" font-size="13">
+        <text x="252" y="21">eat</text>
+        <text x="372" y="21">sleep</text>
+        <text x="492" y="21">poop</text>
+        <text x="612" y="21" aria-hidden="true">eat</text>
+      </g>
+    </g>
+  </g>
+  <path class="faint" stroke-width="1" d="M140 178v16M140 186h1"/>
+  <g class="thread">
+    <path class="accent" stroke-width="1.25" vector-effect="non-scaling-stroke" d="M140 186h200"/>
+  </g>
+  <g class="yarn-carriage">
+    <path class="faint" stroke-width="1" d="M154 178v16"/>
+    <g class="yarn">
+      <circle class="yarn-paper accent" cx="154" cy="173" r="13"/>
+      <path class="accent" stroke-width="1" d="M143 166c8 4 16 12 20 18M146 180c4-10 10-17 18-19M150 161c-2 8 0 18 6 24"/>
+    </g>
+  </g>
+  <g class="fragments" aria-hidden="true">
+    <text class="fragment f0" x="178" y="74" font-size="22">Σ</text>
+    <text class="fragment f1" x="222" y="54" font-size="9">∂ψ/∂t</text>
+    <text class="fragment f2" x="262" y="98" font-size="10">√(4K(1+K) / p)</text>
+    <text class="fragment f3" x="36" y="44" font-size="10">cos θ</text>
+    <text class="fragment hot f4" x="214" y="140" font-size="11">21 = (A + η)² + κ²</text>
+    <text class="fragment f5" x="52" y="96" font-size="9">∫ e⁻ˣ² dx = √π</text>
+    <text class="fragment f6" x="306" y="62" font-size="16">λ</text>
+    <text class="fragment f7" x="78" y="22" font-size="10">ħω</text>
+    <text class="fragment f8" x="312" y="128" font-size="9">dθ/dt</text>
+    <text class="fragment hot f9" x="166" y="120" font-size="15">π</text>
+    <text class="fragment f10" x="268" y="48" font-size="9">∇ × B</text>
+    <text class="fragment f11" x="46" y="122" font-size="9">lim ε→0</text>
+    <text class="fragment f12" x="120" y="30" font-size="10">[ aₖ ]</text>
+    <text class="fragment f13" x="204" y="104" font-size="9">e^(iπ) + 1 = 0</text>
+    <text class="fragment f14" x="92" y="112" font-size="14">Ω</text>
+    <text class="fragment f15" x="250" y="122" font-size="9">xⁿ + yⁿ ≠ zⁿ</text>
+    <text class="fragment hot f16" x="150" y="52" font-size="18">∂</text>
+    <text class="fragment f17" x="286" y="152" font-size="12">Δ</text>
+  </g>
+  <g class="readout">
+    <g class="equations">
+      <g clip-path="url(#equation-window)">
+      <g class="slots">
+        <g class="slot s0"><text x="150" y="206">ℒ</text><text x="150" y="224">∂ₜψ</text><text x="150" y="242">τ</text><text x="150" y="260">21</text><text x="150" y="278">δS</text><text x="150" y="296">Ĥψ</text><text x="150" y="314">ΔL</text></g>
+        <text x="172" y="206">=</text>
+        <g class="slot s2"><text x="207" y="206">½mv²</text><text x="207" y="224">Iθ̈</text><text x="207" y="242">(A + η)²</text><text x="207" y="260">∮F·dr</text><text x="207" y="278">Σaₖ</text><text x="207" y="296">∇²φ</text><text x="207" y="314">4K(1+K)</text></g>
+        <g class="slot s3"><text x="240" y="206">+</text><text x="240" y="224">−</text><text x="240" y="242">·</text><text x="240" y="260">≈</text><text x="240" y="278">⊗</text><text x="240" y="296">∓</text><text x="240" y="314"></text></g>
+        <g class="slot s4"><text x="275" y="206">½Iω²</text><text x="275" y="224">κ²</text><text x="275" y="242">√(4K/p)</text><text x="275" y="260">∂S/∂q</text><text x="275" y="278">cos θ</text><text x="275" y="296">∫ρ dV</text><text x="275" y="314">ħω</text></g>
+        <g class="slot s5"><text x="324" y="206">− mgh</text><text x="324" y="188">+ O(h²)</text><text x="324" y="170"></text><text x="324" y="152">and</text><text x="324" y="134">= 0</text><text x="324" y="116">− λ</text><text x="324" y="98">+ …</text></g>
+      </g>
+      </g>
+      <text class="verdict" x="245" y="206">∴ Δx ≡ L   ∎</text>
+    </g>
+    <g class="variables" clip-path="url(#variable-window)">
+          <text x="163.73" y="221">Δx/L=</text>
+          <text x="199.85" y="221">.</text>
+          <text x="235.97" y="221">θ=</text>
+          <text x="260.05" y="221">.</text>
+          <text x="290.15" y="221">ω=</text>
+          <text x="308.21" y="221">.</text>
+          <g class="digit d-a"><text x="193.83" y="221">0</text><text x="193.83" y="233">1</text><text x="193.83" y="245">2</text><text x="193.83" y="257">3</text><text x="193.83" y="269">4</text><text x="193.83" y="281">5</text><text x="193.83" y="293">6</text><text x="193.83" y="305">7</text><text x="193.83" y="317">8</text><text x="193.83" y="329">9</text></g>
+          <g class="digit d-b"><text x="205.87" y="221">0</text><text x="205.87" y="233">1</text><text x="205.87" y="245">2</text><text x="205.87" y="257">3</text><text x="205.87" y="269">4</text><text x="205.87" y="281">5</text><text x="205.87" y="293">6</text><text x="205.87" y="305">7</text><text x="205.87" y="317">8</text><text x="205.87" y="329">9</text></g>
+          <g class="digit d-c"><text x="211.89" y="221">0</text><text x="211.89" y="233">1</text><text x="211.89" y="245">2</text><text x="211.89" y="257">3</text><text x="211.89" y="269">4</text><text x="211.89" y="281">5</text><text x="211.89" y="293">6</text><text x="211.89" y="305">7</text><text x="211.89" y="317">8</text><text x="211.89" y="329">9</text></g>
+          <g class="digit d-d"><text x="217.91" y="221">0</text><text x="217.91" y="233">1</text><text x="217.91" y="245">2</text><text x="217.91" y="257">3</text><text x="217.91" y="269">4</text><text x="217.91" y="281">5</text><text x="217.91" y="293">6</text><text x="217.91" y="305">7</text><text x="217.91" y="317">8</text><text x="217.91" y="329">9</text></g>
+          <g class="digit d-e"><text x="248.01" y="221">0</text><text x="248.01" y="233">1</text><text x="248.01" y="245">2</text><text x="248.01" y="257">3</text><text x="248.01" y="269">4</text><text x="248.01" y="281">5</text><text x="248.01" y="293">6</text><text x="248.01" y="305">7</text><text x="248.01" y="317">8</text><text x="248.01" y="329">9</text></g>
+          <g class="digit d-f"><text x="254.03" y="221">0</text><text x="254.03" y="233">1</text><text x="254.03" y="245">2</text><text x="254.03" y="257">3</text><text x="254.03" y="269">4</text><text x="254.03" y="281">5</text><text x="254.03" y="293">6</text><text x="254.03" y="305">7</text><text x="254.03" y="317">8</text><text x="254.03" y="329">9</text></g>
+          <g class="digit d-g"><text x="266.07" y="221">0</text><text x="266.07" y="233">1</text><text x="266.07" y="245">2</text><text x="266.07" y="257">3</text><text x="266.07" y="269">4</text><text x="266.07" y="281">5</text><text x="266.07" y="293">6</text><text x="266.07" y="305">7</text><text x="266.07" y="317">8</text><text x="266.07" y="329">9</text></g>
+          <g class="digit d-h"><text x="272.09" y="221">0</text><text x="272.09" y="233">1</text><text x="272.09" y="245">2</text><text x="272.09" y="257">3</text><text x="272.09" y="269">4</text><text x="272.09" y="281">5</text><text x="272.09" y="293">6</text><text x="272.09" y="305">7</text><text x="272.09" y="317">8</text><text x="272.09" y="329">9</text></g>
+          <g class="digit d-i"><text x="302.19" y="221">0</text><text x="302.19" y="233">1</text><text x="302.19" y="245">2</text><text x="302.19" y="257">3</text><text x="302.19" y="269">4</text><text x="302.19" y="281">5</text><text x="302.19" y="293">6</text><text x="302.19" y="305">7</text><text x="302.19" y="317">8</text><text x="302.19" y="329">9</text></g>
+          <g class="digit d-j"><text x="314.23" y="221">0</text><text x="314.23" y="233">1</text><text x="314.23" y="245">2</text><text x="314.23" y="257">3</text><text x="314.23" y="269">4</text><text x="314.23" y="281">5</text><text x="314.23" y="293">6</text><text x="314.23" y="305">7</text><text x="314.23" y="317">8</text><text x="314.23" y="329">9</text></g>
+          <g class="digit d-k"><text x="320.25" y="221">0</text><text x="320.25" y="233">1</text><text x="320.25" y="245">2</text><text x="320.25" y="257">3</text><text x="320.25" y="269">4</text><text x="320.25" y="281">5</text><text x="320.25" y="293">6</text><text x="320.25" y="305">7</text><text x="320.25" y="317">8</text><text x="320.25" y="329">9</text></g>
+    </g>
+  </g>
+</svg>
