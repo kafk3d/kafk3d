@@ -91,8 +91,8 @@
   <g>
     <circle cx="176" cy="40" r="2"/>
     <circle cx="186" cy="30" r="3.5"/>
-    <rect class="paper" x="192" y="4" width="30" height="24" rx="12"/>
-    <text class="ink" x="207" y="21" text-anchor="middle" font-family="monospace" font-size="13">?</text>
+    <rect class="paper" x="192" y="4" width="56" height="24" rx="12"/>
+    <text class="ink" x="220" y="21" text-anchor="middle" font-family="monospace" font-size="13">mine.</text>
   </g>
   <path class="faint" stroke-width="1" d="M140 178v16M140 186h1"/>
   <g class="thread">
