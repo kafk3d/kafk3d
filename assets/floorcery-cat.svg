@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="230" viewBox="0 0 360 230"
+  fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+  <style>
+    svg {
+      --paper: #fff;
+      --ink: #18181b;
+      --graphite: #3f3f46;
+      --rule: #d4d1c9;
+      --faint: #706e67;
+      --accent: #e8492b;
+      --accent-wash: #fdf1ec;
+      stroke: var(--graphite);
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --paper: #161b22;
+        --ink: #f0f3f6;
+        --graphite: #c9d1d9;
+        --rule: #484f58;
+        --faint: #9da7b3;
+        --accent: #ff755a;
+        --accent-wash: #3c251f;
+      }
+    }
+    .paper { fill: var(--paper); }
+    .ink { fill: var(--ink); stroke: none; }
+    .rule { stroke: var(--rule); }
+    .faint { stroke: var(--faint); }
+    .accent { stroke: var(--accent); }
+    .nose { fill: var(--accent); }
+    .yarn-paper { fill: var(--accent-wash); }
+
+    .tail, .eyes, .head, .thread, .yarn { transform-box: view-box; }
+    .tail { transform-origin: 78px 178px; }
+    .eyes { transform-origin: 132px 70px; }
+    .head { transform-origin: 132px 94px; transform: rotate(-2deg); }
+    .thread { transform-origin: 140px 186px; transform: scaleX(.07); }
+    .yarn { transform-origin: 154px 173px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .tail { animation: swish 3.2s ease-in-out infinite; }
+      .eyes { animation: blink 5s infinite; }
+      .head { animation: follow 7s ease-in-out infinite; }
+      .thread { animation: unwind 7s ease-in-out infinite; }
+      .yarn-carriage { animation: roll 7s ease-in-out infinite; }
+      .yarn { animation: spin 7s ease-in-out infinite; }
+    }
+    @keyframes swish {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes blink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(.1); }
+    }
+    @keyframes follow {
+      12%, 88% { transform: rotate(-2deg); }
+      46%, 54% { transform: rotate(4deg); }
+    }
+    @keyframes unwind {
+      12%, 88% { transform: scaleX(.07); }
+      46%, 54% { transform: scaleX(1); }
+    }
+    @keyframes roll {
+      0%, 12%, 88%, 100% { transform: translateX(0); }
+      46%, 54% { transform: translateX(186px); }
+    }
+    @keyframes spin {
+      0%, 12%, 88%, 100% { transform: rotate(0deg); }
+      46%, 54% { transform: rotate(720deg); }
+    }
+  </style>
+
+  <path class="rule" d="M10 186h340"/>
+  <g class="tail">
+    <path d="M78 178c-34 6-52-16-40-38 7-13 22-12 22 0"/>
+  </g>
+  <path class="paper" d="M114 98c-24 10-40 36-42 64-1 12 6 20 20 20h44c5 0 7-4 3-8-5-6-7-24-4-48 2-12-2-22-9-28"/>
+  <path d="M118 182c2-20 2-40 6-56M100 182c-6-4-9-10-8-18"/>
+  <g class="head">
+    <path class="paper" d="M106 70c0-14 12-24 26-24s26 10 26 24-12 24-26 24-26-10-26-24Z"/>
+    <path class="paper" d="M110 60l-4-22 16 12M142 50l16-12-4 22"/>
+    <g class="eyes ink">
+      <ellipse cx="123" cy="70" rx="2.6" ry="3.2"/>
+      <ellipse cx="141" cy="70" rx="2.6" ry="3.2"/>
+    </g>
+    <path class="nose accent" stroke-width="1" d="M130 78h4l-2 3Z"/>
+    <path d="M132 81c-1 3-4 4-6 3M132 81c1 3 4 4 6 3"/>
+    <path class="faint" stroke-width="1" d="M120 80l-20-3M120 84l-19 3M144 80l20-3M144 84l19 3"/>
+  </g>
+  <g>
+    <circle cx="176" cy="40" r="2"/>
+    <circle cx="186" cy="30" r="3.5"/>
+    <rect class="paper" x="192" y="4" width="30" height="24" rx="12"/>
+    <text class="ink" x="207" y="21" text-anchor="middle" font-family="monospace" font-size="13">?</text>
+  </g>
+  <path class="faint" stroke-width="1" d="M140 178v16M140 186h1"/>
+  <g class="thread">
+    <path class="accent" stroke-width="1.25" vector-effect="non-scaling-stroke" d="M140 186h200"/>
+  </g>
+  <g class="yarn-carriage">
+    <path class="faint" stroke-width="1" d="M154 178v16"/>
+    <g class="yarn">
+      <circle class="yarn-paper accent" cx="154" cy="173" r="13"/>
+      <path class="accent" stroke-width="1" d="M143 166c8 4 16 12 20 18M146 180c4-10 10-17 18-19M150 161c-2 8 0 18 6 24"/>
+    </g>
+  </g>
+</svg>
