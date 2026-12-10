@@ -107,10 +107,10 @@
     <rect class="paper" x="192" y="4" width="120" height="24" rx="12"/>
     <g clip-path="url(#thought-window)">
       <g class="thought-track ink" text-anchor="middle" font-family="monospace" font-size="13">
-        <text x="252" y="21">tiny crimes</text>
-        <text x="372" y="21">no thoughts</text>
-        <text x="492" y="21">nap first.</text>
-        <text x="612" y="21" aria-hidden="true">tiny crimes</text>
+        <text x="252" y="21">eat</text>
+        <text x="372" y="21">sleep</text>
+        <text x="492" y="21">poop</text>
+        <text x="612" y="21" aria-hidden="true">eat</text>
       </g>
     </g>
   </g>
