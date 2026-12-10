@@ -1,1 +1,1 @@
-<img src="./assets/floorcery-cat-routine.svg" width="360" height="230" alt="The Floorcery cat’s thoughts slide by: eat, sleep, poop.">
+<img src="./assets/floorcery-cat-physics.svg" width="360" height="230" alt="The Floorcery cat thinks about eating, sleeping, and pooping while apparently calculating the physics of a rolling ball of yarn.">
